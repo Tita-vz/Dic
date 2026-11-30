@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= 1. LOGIN ================= -->
+<section id="login" class="screen active">
+  <div class="login-box" id="loginBox">
+    <h1><b>amor@cumpleanos</b> — acceso restringido</h1>
+    <div class="field">
+      <label for="user">usuario:</label>
+      <input id="user" type="text" value="" readonly>
+    </div>
+    <div class="field">
+      <label for="pass">contraseña:</label>
+      <input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA">
+    </div>
+    <p class="hint" id="hint"></p>
+    <button id="enter">Iniciar sesión</button>
+    <p id="error" role="alert"></p>
+  </div>
+</section>
+
+<!-- ================= 2. TERMINAL ================= -->
+<section id="terminal" class="screen">
+  <div class="term-bar">
+    <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+    <span class="title" id="termTitle">bash</span>
+    <button id="skip">saltar</button>
+  </div>
+  <div id="out"></div>
+  <button class="btn" id="openLetter">Abrir mi carta</button>
+</section>
+
+<!-- ================= 3. CARTA ================= -->
+<section id="letter" class="screen">
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <div id="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+    <p class="envelope-caption">Toca el sobre</p>
+  </div>
+
+  <article class="paper" id="paper">
+    <h2 id="letterTitle"></h2>
+    <div id="letterBody"></div>
+    <figure class="photo" id="photo">
+      <img id="photoImg" alt="Foto de nosotros">
+      <figcaption id="photoCaption"></figcaption>
+    </figure>
+    <p class="sign" id="sign"></p>
+  </article>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
