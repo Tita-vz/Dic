@@ -3,41 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feliz cumpleaños</title>
+<meta name="theme-color" content="#0b111c">
+<title>Axelito cumple</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <!-- ================= 1. LOGIN ================= -->
 <section id="login" class="screen active">
-  <div class="login-box" id="loginBox">
-    <h1><b>amor@cumpleanos</b> — acceso restringido</h1>
-    <div class="field">
-      <label for="user">usuario:</label>
-      <input id="user" type="text" value="" readonly>
+  <div class="win login-box" id="loginBox">
+    <div class="win-bar">
+      <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+      <span class="title">acceso restringido</span>
     </div>
-    <div class="field">
-      <label for="pass">contraseña:</label>
-      <input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA">
+    <div class="win-body">
+      <p class="welcome"><b>Algo que quiero decirte</b> te está esperando.</p>
+      <div class="field">
+        <label for="user">usuario</label>
+        <input id="user" type="text" value="" readonly>
+      </div>
+      <div class="field">
+        <label for="pass">contraseña</label>
+        <input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA">
+        <button type="button" id="toggle" class="ghost" aria-label="Mostrar contraseña">mostrar</button>
+      </div>
+      <p class="hint" id="hint"></p>
+      <button id="enter">Iniciar sesión</button>
+      <p id="error" role="alert"></p>
+      <p class="secure">Conexión cifrada. Solo para ti.</p>
     </div>
-    <p class="hint" id="hint"></p>
-    <button id="enter">Iniciar sesión</button>
-    <p id="error" role="alert"></p>
   </div>
 </section>
 
 <!-- ================= 2. TERMINAL ================= -->
 <section id="terminal" class="screen">
-  <div class="term-bar">
-    <i class="dot"></i><i class="dot"></i><i class="dot"></i>
-    <span class="title" id="termTitle">bash</span>
-    <button id="skip">saltar</button>
+  <div class="win term-win">
+    <div class="win-bar">
+      <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+      <span class="title" id="termTitle">Nuestra historia</span>
+      <button id="skip" class="ghost">saltar</button>
+    </div>
+    <div id="out"></div>
+    <button class="btn" id="openLetter">Abrir mi carta</button>
   </div>
-  <div id="out"></div>
-  <button class="btn" id="openLetter">Abrir mi carta</button>
 </section>
 
 <!-- ================= 3. CARTA ================= -->
@@ -45,11 +56,19 @@
   <div class="hearts" id="hearts" aria-hidden="true"></div>
 
   <div id="envelope-wrap">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
-      <div class="flap"></div>
-      <div class="seal">♥</div>
+    <div class="env-shadow">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+        <div class="env-back"></div>
+        <div class="env-card"><i></i><i></i><i></i><i class="short"></i></div>
+        <div class="env-l"></div>
+        <div class="env-r"></div>
+        <div class="env-b"></div>
+        <p class="env-to">Para: <span id="envTo"></span></p>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+      </div>
     </div>
-    <p class="envelope-caption">Toca el sobre</p>
+    <p class="envelope-caption">Toca el sobre para abrirlo</p>
   </div>
 
   <article class="paper" id="paper">
