@@ -1,45 +1,39 @@
-/* =====================================================
-   ✏️  EDITA AQUÍ: todo el contenido está en este bloque
-   ===================================================== */
 const CONFIG = {
-  // Nombre que aparece en la carta
-  nombre: "Mi amor",
+  // Nombre que aparece en la carta y en el sobre
+  nombre: "El amor de mi vida",
 
   // Contraseña: la fecha especial. Se acepta con o sin barras o guiones
-  // (14/02/2023, 14-02-2023 y 14022023 funcionan igual).
-  password: "14022023",
-  pista: "Pista: la fecha en que todo empezó (DD/MM/AAAA)",
-  usuario: "mi_novio",
+  password: "08121999",
+  pista: "Pista: La fecha donde inicia tu preciosa existencia (DD/MM/AAAA)",
+  usuario: "Axelito",
 
-  // Historial de commits = recuerdos. Agrega o quita los que quieras.
-  commits: [
-    { hash: "a1b2c3d", fecha: "2023-02-14", msg: "feat: nos conocimos (init repository)" },
-    { hash: "e4f5a6b", fecha: "2023-03-02", msg: "feat: primera cita, la cena que casi quemamos" },
-    { hash: "7c8d9e0", fecha: "2023-06-20", msg: "fix: resolvimos nuestra primera pelea sin merge conflicts" },
-    { hash: "1f2a3b4", fecha: "2024-01-10", msg: "feat: viaje juntos a un lugar inolvidable" },
-    { hash: "5d6e7f8", fecha: "2025-05-05", msg: "docs: chiste interno que solo nosotros entendemos" },
-    { hash: "9a0b1c2", fecha: "2026-11-29", msg: "release: tu cumpleaños, versión 1.0" }
+  // fecha: AAAA-MM-DD 
+  recuerdos: [
+    { fecha: "2026-01-30", texto: "Te vi por primera vez, como olvidar tu carita sonrojada" },
+    { fecha: "2026-05-23", texto: "Nuestro primer intercambio de mensajes JAJAJA" },
+    { fecha: "2026-05-31", texto: "Nuestro primer beso! el mejor de todos sin duda" },
+    { fecha: "2026-07-01", texto: "La primera vez que me dices 'te amo', ¡Dios! Mi corazón explotó de felicidad" },
+    { fecha: "2026-12-08", texto: "Tu cumpleaños, y aquí estoy esperando a que me elijas en muchisímos cumpleaños más" }
   ],
 
-  // Lo que imprime el script final
-  script: [
-    "Compilando todos los recuerdos...",
-    "Ejecutando pruebas: 0 errores, 100% de cariño.",
-    "Dependencias encontradas: tú, yo, nosotros."
+  mensajes: [
+    "Juntando todos nuestros recuerdos...",
+    "Revisando que no falte nada: todo en orden, con muchísimo cariño.",
+    "Ingredientes de este regalo: tú, yo, nosotros."
   ],
-  deploy: "Deploy exitoso: te quiero muchísimo ♥",
+  final: "Listo: te quiero, te amo y te adoro muchísimo ♥",
 
   // Carta (un párrafo por elemento)
   tituloCarta: "Feliz cumpleaños, mi amor",
   carta: [
-    "Quise hacerte algo a mi manera, con código, porque es mi forma favorita de decir las cosas que a veces me cuesta decir en voz alta.",
-    "Gracias por estar en cada versión de mí: en la que funciona a la primera y en la que se pasa la noche buscando un punto y coma.",
-    "Que este nuevo año venga lleno de todo lo que te hace feliz. Yo me quedo aquí, con mi mejor commit.",
+    "Feliz cumpleaños, mi amor.","Hoy celebro tu vida, pero también celebro el día en que nuestros caminos se cruzaron y cambiaste mi forma de sentirlo todo. Si tuviera que describir lo que provocas en mí, sería esa sensación exacta de vértigo y calma al mismo tiempo; cuando estoy contigo, el ruido del mundo afuera deja de importar y todo tiene sentido.",
+    "Hay algo en tu mirada y en la forma en que me abrazas que me desarma por completo. Nunca había conocido una conexión tan intensa, de esas que te hacen bajar todas las defensas y entregarte sin miedo. Estar en tus brazos es mi lugar favorito, el refugio donde siempre quiero quedarme y donde siento que todo está bien, pase lo que pase.",
+    "En este nuevo año de vida, deseo que se cumplan todos tus sueños, que nunca te falten motivos para sonreír y que la vida te devuelva multiplicada toda la luz y la paz que tú me das a mí. Gracias por ser mi cómplice, mi fuerza y esa persona que me hace sentir más viva que nunca.", 
+    "Que este cumpleaños sea solo el comienzo de otro año increíble juntos. Te amo con toda el alma.",
     "Te amo."
   ],
-  firma: "Tu ingeniera favorita",
+  firma: "Tu peor pesadilla de siempre",
 
-  // Foto: pon tu imagen en la misma carpeta como foto.jpg (o cambia el nombre)
   foto: "foto.jpg",
   pieDeFoto: "Nosotros ♥"
 };
@@ -48,6 +42,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function show(id){
@@ -59,14 +54,26 @@ function show(id){
 $("user").value = CONFIG.usuario;
 $("hint").textContent = CONFIG.pista;
 
-function tryLogin(){
+let busy = false;
+async function tryLogin(){
+  if (busy) return;
+  const box = $("loginBox");
+  const err = $("error");
+
   if (normalize($("pass").value) === normalize(CONFIG.password)){
-    $("error").textContent = "";
+    busy = true;
+    box.classList.remove("denied");
+    box.classList.add("granted");
+    $("enter").textContent = "Verificando...";
+    err.className = "ok";
+    err.textContent = "Acceso concedido.";
+    await sleep(reduceMotion ? 0 : 900);
     show("terminal");
     runTerminal();
   } else {
-    $("error").textContent = "Acceso denegado. Intenta de nuevo.";
-    const box = $("loginBox");
+    err.className = "";
+    err.textContent = "Acceso denegado. Revisa la fecha e intenta de nuevo.";
+    box.classList.add("denied");
     box.classList.remove("shake");
     void box.offsetWidth;
     box.classList.add("shake");
@@ -75,6 +82,12 @@ function tryLogin(){
 }
 $("enter").addEventListener("click", tryLogin);
 $("pass").addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
+$("toggle").addEventListener("click", () => {
+  const hidden = $("pass").type === "password";
+  $("pass").type = hidden ? "text" : "password";
+  $("toggle").textContent = hidden ? "ocultar" : "mostrar";
+  $("toggle").setAttribute("aria-label", hidden ? "Ocultar contraseña" : "Mostrar contraseña");
+});
 
 /* ---------- TERMINAL ---------- */
 let skip = false;
@@ -91,10 +104,11 @@ function line(html, cls){
   scroll();
   return d;
 }
-const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
 async function typeCmd(cmd){
-  const d = line('<span class="prompt">$ </span><span class="t"></span><span class="cursor"></span>');
+
+  const d = line('<span class="t"></span><span class="cursor"></span>');
+
   const t = d.querySelector(".t");
   for (const ch of cmd){
     t.textContent += ch;
@@ -104,31 +118,49 @@ async function typeCmd(cmd){
   d.querySelector(".cursor").remove();
   if (!skip) await sleep(350);
 }
-async function pause(ms){ if (!skip) await sleep(ms); }
+async function pause(ms){ if (!skip) await sleep(reduceMotion ? 0 : ms); }
+
+async function progress(label){
+  const d = line("", "bar");
+  const N = 24;
+  for (let i = 0; i <= N; i++){
+    d.textContent = label + "  [" + "█".repeat(i) + "░".repeat(N - i) + "]  " + Math.round(i / N * 100) + "%";
+    scroll();
+    if (!skip) await sleep(reduceMotion ? 0 : 45);
+  }
+}
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function fechaBonita(iso){
+  const [y, m, d] = iso.split("-").map(Number);
+  return d + " de " + MESES[m - 1] + " de " + y;
+}
 
 async function runTerminal(){
-  await typeCmd("ssh amor@nuestra-historia");
-  line("Conectando...", "date");
-  await pause(600);
-  line("Conexión establecida. Bienvenido, " + esc(CONFIG.nombre) + ".", "ok");
-  await pause(700);
+  await typeCmd("Nuestros recuerdos");
   line("");
-
-  await typeCmd("git log --oneline --reverse");
-  for (const c of CONFIG.commits){
-    line('<span class="hash">' + esc(c.hash) + '</span> <span class="date">' + esc(c.fecha) + '</span> <span class="msg">' + esc(c.msg) + '</span>');
-    await pause(750);
+  const tl = document.createElement("div");
+  tl.className = "timeline";
+  out.appendChild(tl);
+  const n = CONFIG.recuerdos.length;
+  for (let i = 0; i < n; i++){
+    const r = CONFIG.recuerdos[i];
+    const item = document.createElement("div");
+    item.className = "mem" + (i === n - 1 ? " today" : "");
+    item.innerHTML = '<span class="when">' + esc(fechaBonita(r.fecha)) + '</span>' +
+                '<span class="what">' + esc(r.texto) + '</span>';
+    tl.appendChild(item);
+    void item.offsetWidth;
+    item.classList.add("in");
+    scroll();
+    await pause(900);
   }
   line("");
   await pause(400);
 
-  await typeCmd("./cumpleanos.sh");
-  for (const s of CONFIG.script){
-    line(esc(s), "msg");
-    await pause(800);
-  }
-  await pause(500);
-  line(esc(CONFIG.deploy), "love");
+  await progress("Procesando...");
+  await pause(400);
+  line(esc(CONFIG.final), "love");
   await pause(300);
   $("openLetter").classList.add("show");
   scroll();
@@ -139,8 +171,12 @@ $("openLetter").addEventListener("click", () => {
 });
 
 /* ---------- CARTA ---------- */
+$("envTo").textContent = CONFIG.nombre;
+
+let heartsOn = false;
 function startHearts(){
-  if (reduceMotion) return;
+  if (reduceMotion || heartsOn) return;
+  heartsOn = true;
   const box = $("hearts");
   const symbols = ["♥", "♡", "❤"];
   setInterval(() => {
@@ -160,7 +196,9 @@ async function openEnvelope(){
   if (opened) return;
   opened = true;
   $("envelope").classList.add("open");
-  await sleep(reduceMotion ? 0 : 900);
+  await sleep(reduceMotion ? 0 : 1500);  
+  $("envelope-wrap").classList.add("leaving");
+  await sleep(reduceMotion ? 0 : 450);
   $("envelope-wrap").style.display = "none";
 
   $("letterTitle").textContent = CONFIG.tituloCarta;
